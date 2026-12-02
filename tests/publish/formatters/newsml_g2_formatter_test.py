@@ -805,6 +805,20 @@ class NewsMLG2FormatterTest(TestCase):
             "image/jpeg",
         )
 
+    async def test_picture_with_null_rendition(self):
+        article = dict(self.picture)
+        article["firstcreated"] = self.now
+        article["versioncreated"] = self.now
+        article["renditions"] = {**article["renditions"], "missing": None}
+
+        _, doc = (await self.formatter.format(article, self.subscriber))[0]
+        xml = etree.fromstring(doc.encode("utf-8"))
+        renditions = xml.findall(".//" + ns("remoteContent"))
+
+        self.assertEqual(len(renditions), len(self.picture["renditions"]))
+        self.assertIn("rendition:original", [rendition.get("rendition") for rendition in renditions])
+        self.assertIsNone(article["renditions"]["missing"])
+
     async def testVideoPublish(self):
         article = dict(self.video)
         article["firstcreated"] = self.now

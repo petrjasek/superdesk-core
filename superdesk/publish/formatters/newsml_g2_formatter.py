@@ -520,6 +520,8 @@ class NewsMLG2Formatter(Formatter):
         """
         content_set = SubElement(item, "contentSet")
         for rendition, value in article.get("renditions", {}).items():
+            if value is None:
+                continue
             attrib = {
                 "href": value.get("href"),
                 "contenttype": value.get("mimetype", ""),

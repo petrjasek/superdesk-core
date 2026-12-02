@@ -364,6 +364,8 @@ class NewsML12Formatter(Formatter):
         media_news_component = SubElement(main_news_component, "NewsComponent")
         SubElement(media_news_component, "Role", {"FormalName": media_type})
         for rendition, value in article.get("renditions").items():
+            if value is None:
+                continue
             news_component = SubElement(media_news_component, "NewsComponent")
             SubElement(news_component, "Role", {"FormalName": rendition})
             content_item = SubElement(news_component, "ContentItem", attrib={"Href": value.get("href", "")})

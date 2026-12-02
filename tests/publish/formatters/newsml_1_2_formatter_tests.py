@@ -763,6 +763,19 @@ class Newsml12FormatterTest(TestCase):
                 str(value.get("height")),
             )
 
+    async def test_format_picture_with_null_rendition(self):
+        doc = self.picture.copy()
+        doc["renditions"] = {**doc["renditions"], "missing": None}
+
+        _, xml_str = (await self.formatter.format(doc, self.subscriber))[0]
+        xml = etree.fromstring(xml_str)
+        content_items = xml.findall(".//ContentItem[@Href]")
+
+        self.assertEqual(len(content_items), len(self.picture["renditions"]))
+        self.assertIsNotNone(xml.find('.//Role[@FormalName="original"]/../ContentItem'))
+        self.assertIsNone(xml.find('.//Role[@FormalName="missing"]'))
+        self.assertIsNone(doc["renditions"]["missing"])
+
     async def test_format_video(self):
         doc = self.video.copy()
         seq, xml_str = (await self.formatter.format(doc, self.subscriber))[0]
