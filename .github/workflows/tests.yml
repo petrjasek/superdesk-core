@@ -17,6 +17,9 @@ jobs:
           - os: ubuntu-24.04
             python-version: '3.12'
             elastic: '8.19.6'
+          - os: ubuntu-26.04
+            python-version: '3.14'
+            elastic: '8.19.6'
 
     runs-on: ${{ matrix.os }}
 
@@ -67,6 +70,9 @@ jobs:
             elastic: '7.17.29'
           - os: ubuntu-24.04
             python-version: '3.12'
+            elastic: '8.19.6'
+          - os: ubuntu-26.04
+            python-version: '3.14'
             elastic: '8.19.6'
 
     runs-on: ${{ matrix.os }}
@@ -138,6 +144,8 @@ jobs:
         include:
           - os: ubuntu-24.04
             python-version: '3.12'
+          - os: ubuntu-26.04
+            python-version: '3.14'
 
     runs-on: ${{ matrix.os }}
 
