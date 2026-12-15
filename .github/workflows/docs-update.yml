@@ -14,6 +14,8 @@ on:
         description: Pull request number to send to the docs routine
         required: true
 
+permissions: {}
+
 jobs:
   fire:
     if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.merged && contains(github.event.pull_request.labels.*.name, 'docs') && github.event.pull_request.user.login != 'dependabot[bot]')
